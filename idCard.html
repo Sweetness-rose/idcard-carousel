@@ -1,41 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Id-Card</title>
-    <link rel="shortcut icon" href="idFav.jpg" type="image/x-icon" />
-    <link rel="stylesheet" href="idCard.css" />
-    <script
-      src="https://kit.fontawesome.com/b87b03660d.js"
-      crossorigin="anonymous"
-    ></script>
-  </head>
 
-  <body>
-    <main>
-      <div class="first-div">
-        <header>
-          <img src="logo2.jpg" alt="" height="60px" width="60px" />
-          <h3>Bubbles University</h3>
-        </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Id-Card</title>
+  <link rel="shortcut icon" href="idFav.jpg" type="image/x-icon" />
+  <link rel="stylesheet" href="idCard.css" />
+  <script src="https://kit.fontawesome.com/b87b03660d.js" crossorigin="anonymous"></script>
+</head>
 
-        <p>"Excellence in Every Endeavor"</p>
-      </div>
-      <div class="image" id="image"></div>
-      <div class="second-div">
-        <h2 id="name">Olatundun Olutunmbi</h2>
-        <h4>Course: <span id="course"> Software Engineering</span></h4>
-        <p>Student ID: <span id="studentID"> 234576</span></p>
-      </div>
-    </main>
-    <button class="first" onclick="next()">
-      <i class="fa-solid fa-chevron-right"></i>
-    </button>
-    <button onclick="previous()" class="second">
-      <i class="fa-solid fa-chevron-left"></i>
-    </button>
-  </body>
+<body>
+  <main>
+    <div class="first-div">
+      <header>
+        <img src="logo2.jpg" alt="" height="60px" width="60px" />
+        <h3>Bubbles University</h3>
+      </header>
+
+      <p>"Excellence in Every Endeavor"</p>
+    </div>
+    <div class="image" id="image"></div>
+    <div class="second-div">
+      <h2 id="name">Olatundun Olutunmbi</h2>
+      <h4>Course: <span id="course"> Software Engineering</span></h4>
+      <p>Student ID: <span id="studentID"> 234576</span></p>
+    </div>
+  </main>
+  <button class="first" onclick="next()">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+  <button onclick="previous()" class="second">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+</body>
+
 </html>
 <script>
   let imageDiv = document.getElementById("image");
@@ -78,26 +77,30 @@
   ];
 
   function next() {
-    setInterval(() => {
-      if (index === idArray.length - 1) {
-        index = 0;
-      } else {
-        index += 1;
-      }
-      changeId();
-    }, 1000);
+
+    if (index === idArray.length - 1) {
+      index = 0;
+    } else {
+      index += 1;
+    }
+    changeId();
+
   }
 
   function previous() {
-    setInterval(() => {
-      if (index === 0) {
-        index = idArray.length - 1;
-      } else {
-        index -= 1;
-      }
-      changeId();
-    }, 1000);
+
+    if (index === 0) {
+      index = idArray.length - 1;
+    } else {
+      index -= 1;
+    }
+    changeId();
+
   }
+
+  let interval = setInterval(() => {
+    next()
+  }, 1000);
 
   function changeId() {
     console.log(index);
