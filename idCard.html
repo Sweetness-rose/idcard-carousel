@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Id-Card</title>
+    <link rel="shortcut icon" href="idFav.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="idCard.css" />
+    <script
+      src="https://kit.fontawesome.com/b87b03660d.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <main>
+      <div class="first-div">
+        <header>
+          <img src="logo2.jpg" alt="" height="60px" width="60px" />
+          <h3>Bubbles University</h3>
+        </header>
+
+        <p>"Excellence in Every Endeavor"</p>
+      </div>
+      <div class="image" id="image"></div>
+      <div class="second-div">
+        <h2 id="name">Olatundun Olutunmbi</h2>
+        <h4>Course: <span id="course"> Software Engineering</span></h4>
+        <p>Student ID: <span id="studentID"> 234576</span></p>
+      </div>
+    </main>
+    <button class="first" onclick="next()">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <button onclick="previous()" class="second">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+  </body>
+</html>
+<script>
+  let imageDiv = document.getElementById("image");
+  let h2Tag = document.getElementById("name");
+  let spanTag0ne = document.getElementById("course");
+  let spanTagTwo = document.getElementById("studentID");
+  let index = 0;
+
+  let idArray = [
+    {
+      img: "id-image.jpeg",
+      name: "Olatundun Olutunmbi",
+      course: "Software Engineering",
+      ID: "234576",
+    },
+    {
+      img: "image2.png",
+      name: "Ehinomen Ibhaze",
+      course: "Data Science",
+      ID: "234908",
+    },
+    {
+      img: "image3.png",
+      name: "Oladapo Tunmise",
+      course: "Cyber Security",
+      ID: "234541",
+    },
+    {
+      img: "image4.jpeg",
+      name: "Vreneli Takon",
+      course: "Product Design",
+      ID: "234581",
+    },
+    {
+      img: "image6.png",
+      name: "Oluwatoyin Boluwaji",
+      course: "Robotics",
+      ID: "234269",
+    },
+  ];
+
+  function next() {
+    setInterval(() => {
+      if (index === idArray.length - 1) {
+        index = 0;
+      } else {
+        index += 1;
+      }
+      changeId();
+    }, 1000);
+  }
+
+  function previous() {
+    setInterval(() => {
+      if (index === 0) {
+        index = idArray.length - 1;
+      } else {
+        index -= 1;
+      }
+      changeId();
+    }, 1000);
+  }
+
+  function changeId() {
+    console.log(index);
+    imageDiv.style.backgroundImage = `url(${idArray[index]["img"]})`;
+    h2Tag.innerHTML = `${idArray[index]["name"]}`;
+    spanTag0ne.innerHTML = idArray[index]["course"];
+    spanTagTwo.innerHTML = idArray[index]["ID"];
+  }
+</script>
